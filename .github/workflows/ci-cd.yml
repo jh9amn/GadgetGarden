@@ -29,6 +29,7 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
+          platforms: linux/amd64,linux/arm64
           tags: ${{secrets.DOCKERHUB_USERNAME}}/mern-app:git-${{ github.sha }}
 
       - name: Deploy to EC2
@@ -44,4 +45,4 @@ jobs:
             docker run -d --name mern-app -p 4000:4000 --restart always \
               -e MONGO_URI="${{ secrets.MONGO_URI }}" \
               -e PORT=4000 \
-              ${{ secrets.DOCKER_HUB_USERNAME }}/mern-ecommerce:git-${{ github.sha }}
+              ${{ secrets.DOCKERHUB_USERNAME }}/mern-ecommerce:git-${{ github.sha }}
