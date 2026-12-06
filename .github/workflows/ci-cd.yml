@@ -44,5 +44,7 @@ jobs:
             docker rm mern-app || true
             docker run -d --name mern-app -p 4000:4000 --restart always \
               -e MONGODB_COMPASS_CLOUD_URI="${{ secrets.MONGO_URI }}" \
+              -e TOKEN_SECRET_KEY="${{ secrets.TOKEN_SECRET_KEY }}" \
+              -e TOKEN_EXPIRY="8h" \
               -e PORT=4000 \
               ${{ secrets.DOCKERHUB_USERNAME }}/mern-app:git-${{ github.sha }}
