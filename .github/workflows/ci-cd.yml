@@ -43,6 +43,6 @@ jobs:
             docker stop mern-app || true
             docker rm mern-app || true
             docker run -d --name mern-app -p 4000:4000 --restart always \
-              -e MONGO_URI="${{ secrets.MONGO_URI }}" \
+              -e MONGODB_COMPASS_CLOUD_URI="${{ secrets.MONGO_URI }}" \
               -e PORT=4000 \
               ${{ secrets.DOCKERHUB_USERNAME }}/mern-app:git-${{ github.sha }}
